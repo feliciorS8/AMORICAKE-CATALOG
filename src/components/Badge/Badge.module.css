@@ -1,0 +1,103 @@
+/* ====================================================================
+   BADGE COMPONENT (BEM Methodology)
+   Block:    .amori-badge
+   Elements: .amori-badge__dot, .amori-badge__text, .amori-badge__icon
+   Modifiers: .amori-badge--bestseller, .amori-badge--trending,
+              .amori-badge--new, .amori-badge--discount,
+              .amori-badge--category, .amori-badge--subtle,
+              .amori-badge--sm, .amori-badge--md
+   ==================================================================== */
+
+/* --- 1. BLOCK: .amori-badge --- */
+.amori-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  border-radius: var(--amori-radius-full, 9999px);
+  font-family: var(--amori-font-family-sans);
+  font-weight: var(--amori-font-weight-bold, 700);
+  line-height: 1;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  user-select: none;
+  white-space: nowrap;
+  backdrop-filter: blur(8px);
+  transition: all var(--amori-transition-fast, 150ms ease);
+}
+
+/* --- 2. ELEMENTS --- */
+.amori-badge__dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: currentColor;
+}
+
+.amori-badge__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1em;
+  line-height: 0;
+}
+
+.amori-badge__text {
+  display: inline-block;
+}
+
+/* --- 3. MODIFIERS (VARIANTS) --- */
+
+/* Best Seller Modifier: Sweet Rose Pink */
+.amori-badge--bestseller {
+  background-color: var(--amori-color-primary, #E85072);
+  color: #FFFFFF;
+  box-shadow: 0 2px 8px rgba(232, 80, 114, 0.25);
+}
+
+/* Trending Modifier: Warm Sunset Peach */
+.amori-badge--trending {
+  background-color: var(--amori-status-trending-bg, #FFF4E8);
+  color: var(--amori-status-trending-text, #D97706);
+  border: 1px solid rgba(217, 119, 6, 0.2);
+}
+
+/* New Fresh Modifier: Soft Mint Green */
+.amori-badge--new {
+  background-color: var(--amori-status-new-bg, #EBFBF5);
+  color: var(--amori-status-new-text, #059669);
+  border: 1px solid rgba(5, 150, 105, 0.2);
+}
+
+/* Discount / Special Modifier */
+.amori-badge--discount {
+  background-color: #FEE2E2;
+  color: #DC2626;
+  border: 1px solid rgba(220, 38, 38, 0.2);
+}
+
+/* Category Tag Modifier */
+.amori-badge--category {
+  background-color: var(--amori-bg-subtle, #FAF4F6);
+  color: var(--amori-text-secondary, #635057);
+  border: 1px solid var(--amori-border-subtle, #F3E6EA);
+}
+
+/* Subtle / Glass Floating Modifier (Like CakeLuv) */
+.amori-badge--subtle {
+  background-color: rgba(255, 255, 255, 0.92);
+  color: var(--amori-color-primary, #E85072);
+  border: 1px solid rgba(232, 80, 114, 0.15);
+  box-shadow: 0 4px 12px rgba(45, 31, 35, 0.05);
+}
+
+/* --- 4. MODIFIERS (SIZES) --- */
+.amori-badge--sm {
+  padding: 4px 8px;
+  font-size: 0.65rem;
+}
+
+.amori-badge--md {
+  padding: 6px 12px;
+  font-size: 0.725rem;
+}
+

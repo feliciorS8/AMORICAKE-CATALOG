@@ -1,0 +1,480 @@
+/* ====================================================================
+   NAVBAR COMPONENT (BEM Methodology)
+   Block:    .amori-nav
+   Elements: .amori-nav__inner, .amori-nav__brand, .amori-nav__logo,
+             .amori-nav__logo-accent, .amori-nav__tagline,
+             .amori-nav__menu, .amori-nav__item, .amori-nav__link,
+             .amori-nav__arrow, .amori-nav__dropdown,
+             .amori-nav__dropdown-header, .amori-nav__dropdown-sub,
+             .amori-nav__dropdown-list, .amori-nav__dropdown-grid,
+             .amori-nav__dropdown-item, .amori-nav__dropdown-icon,
+             .amori-nav__dropdown-content, .amori-nav__dropdown-title-row,
+             .amori-nav__dropdown-name, .amori-nav__dropdown-desc,
+             .amori-nav__dropdown-badge, .amori-nav__dropdown-footer,
+             .amori-nav__actions, .amori-nav__icon-btn, .amori-nav__counter,
+             .amori-nav__cta, .amori-nav__toggle, .amori-nav__hamburger,
+             .amori-nav__drawer, .amori-nav__drawer-list,
+             .amori-nav__drawer-link, .amori-nav__drawer-accordion,
+             .amori-nav__drawer-section-title, .amori-nav__drawer-submenu,
+             .amori-nav__drawer-subitem, .amori-nav__drawer-footer
+   Modifiers: .amori-nav__link--active, .amori-nav__dropdown--visible,
+              .amori-nav__dropdown--wide, .amori-nav__dropdown-item--selected,
+              .amori-nav__drawer--open, .amori-nav__drawer-subitem--active
+   ==================================================================== */
+
+.amori-nav {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background-color: rgba(255, 255, 255, 0.98);
+  backdrop-filter: blur(14px);
+  border-bottom: 1.5px solid var(--amori-border-subtle, #F3E6EA);
+  box-shadow: 0 4px 20px rgba(232, 80, 114, 0.06);
+}
+
+.amori-nav__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 76px;
+  gap: 20px;
+}
+
+/* Brand */
+.amori-nav__brand {
+  display: flex;
+  flex-direction: column;
+  text-decoration: none;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.amori-nav__logo {
+  font-family: var(--amori-font-family-serif, Georgia, serif);
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--amori-text-primary, #2D1F23);
+  letter-spacing: -0.02em;
+}
+
+.amori-nav__logo-accent {
+  color: var(--amori-color-primary, #E85072);
+}
+
+.amori-nav__tagline {
+  font-family: var(--amori-font-family-sans, sans-serif);
+  font-size: 0.6rem;
+  font-weight: 700;
+  color: var(--amori-color-primary, #E85072);
+  letter-spacing: 0.22em;
+  margin-top: 4px;
+}
+
+/* Menu Links */
+.amori-nav__menu {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.amori-nav__item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: 76px; /* Sama tinggi dengan navbar agar hover tidak pernah putus */
+}
+
+.amori-nav__link {
+  font-family: var(--amori-font-family-sans, sans-serif);
+  font-size: 0.925rem;
+  font-weight: 600;
+  color: var(--amori-text-secondary, #635057);
+  text-decoration: none;
+  transition: all var(--amori-transition-fast, 150ms ease);
+  padding: 8px 16px;
+  border-radius: var(--amori-radius-full, 9999px);
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  cursor: pointer;
+  user-select: none;
+}
+
+.amori-nav__link:hover,
+.amori-nav__item:hover .amori-nav__link {
+  color: var(--amori-color-primary, #E85072);
+  background-color: var(--amori-color-primary-light, #FFF0F3);
+}
+
+.amori-nav__link--active {
+  color: var(--amori-color-primary, #E85072) !important;
+  font-weight: 700;
+  background-color: var(--amori-color-primary-light, #FFF0F3);
+}
+
+.amori-nav__arrow {
+  font-size: 0.75rem;
+  transition: transform 200ms ease;
+  line-height: 1;
+}
+
+.amori-nav__item:hover .amori-nav__arrow {
+  transform: rotate(180deg);
+}
+
+/* ====================================================================
+   DROPDOWN MENU (Hover + Click)
+   ==================================================================== */
+.amori-nav__dropdown {
+  position: absolute;
+  top: 68px; /* Langsung di bawah link */
+  left: 0;
+  width: 290px;
+  background: #FFFFFF;
+  border: 1.5px solid var(--amori-border-accent, #FFCAD7);
+  border-radius: 18px;
+  box-shadow: 0 16px 36px rgba(232, 80, 114, 0.18), 0 4px 12px rgba(45, 31, 35, 0.06);
+  padding: 14px;
+  z-index: 9999;
+  
+  /* Sembunyikan default, munculkan saat HOVER atau saat class visible */
+  display: none;
+  opacity: 0;
+  transform: translateY(-6px);
+  transition: opacity 160ms ease, transform 160ms ease;
+  pointer-events: none;
+}
+
+/* Jembatan tak terlihat di atas dropdown agar kursor tidak kehilangan hover */
+.amori-nav__dropdown::before {
+  content: '';
+  position: absolute;
+  top: -16px;
+  left: 0;
+  width: 100%;
+  height: 16px;
+}
+
+/* TAMPILKAN SAAT HOVER ATAU SAAT CLASS VISIBLE */
+.amori-nav__item:hover .amori-nav__dropdown,
+.amori-nav__dropdown--visible {
+  display: block !important;
+  opacity: 1 !important;
+  transform: translateY(0) !important;
+  pointer-events: auto !important;
+}
+
+/* Wide Mega Dropdown untuk Cakes */
+.amori-nav__dropdown--wide {
+  width: 540px;
+  left: -80px;
+  padding: 18px;
+}
+
+.amori-nav__dropdown-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.7rem;
+  font-weight: 800;
+  color: var(--amori-color-primary, #E85072);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding-bottom: 10px;
+  margin-bottom: 10px;
+  border-bottom: 1px dashed var(--amori-border-subtle, #F3E6EA);
+}
+
+.amori-nav__dropdown-sub {
+  font-size: 0.65rem;
+  color: var(--amori-text-muted, #8E7B82);
+  font-weight: 500;
+  text-transform: none;
+  letter-spacing: normal;
+}
+
+.amori-nav__dropdown-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.amori-nav__dropdown-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.amori-nav__dropdown-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  cursor: pointer;
+  background-color: transparent;
+  border: 1px solid transparent;
+  transition: all var(--amori-transition-fast, 150ms ease);
+}
+
+.amori-nav__dropdown-item:hover {
+  background-color: var(--amori-color-primary-light, #FFF0F3);
+  border-color: var(--amori-border-accent, #FFCAD7);
+  transform: translateY(-1px);
+}
+
+.amori-nav__dropdown-item--selected {
+  background-color: #FFF0F3;
+  border-color: var(--amori-color-primary, #E85072);
+}
+
+.amori-nav__dropdown-icon {
+  font-size: 1.4rem;
+  flex-shrink: 0;
+  line-height: 1;
+}
+
+.amori-nav__dropdown-content {
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+}
+
+.amori-nav__dropdown-title-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  margin-bottom: 3px;
+}
+
+.amori-nav__dropdown-name {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--amori-text-primary, #2D1F23);
+  line-height: 1.2;
+}
+
+.amori-nav__dropdown-badge {
+  font-size: 0.6rem;
+  font-weight: 800;
+  color: var(--amori-color-primary, #E85072);
+  background: #FFE4EC;
+  padding: 2px 6px;
+  border-radius: 9999px;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+
+.amori-nav__dropdown-desc {
+  font-size: 0.72rem;
+  color: var(--amori-text-muted, #8E7B82);
+  line-height: 1.35;
+  margin: 0;
+}
+
+.amori-nav__dropdown-footer {
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid var(--amori-border-subtle, #F3E6EA);
+  font-size: 0.72rem;
+  color: var(--amori-text-secondary, #635057);
+}
+
+/* Actions */
+.amori-nav__actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.amori-nav__icon-btn {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid var(--amori-border-subtle, #F3E6EA);
+  background: var(--amori-bg-surface, #FFFFFF);
+  color: var(--amori-text-secondary, #635057);
+  cursor: pointer;
+  transition: all var(--amori-transition-fast, 150ms ease);
+}
+
+.amori-nav__icon-btn:hover {
+  color: var(--amori-color-primary, #E85072);
+  border-color: var(--amori-border-accent, #FFCAD7);
+  background: var(--amori-color-primary-light, #FFF0F3);
+}
+
+.amori-nav__counter {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  background-color: var(--amori-color-primary, #E85072);
+  color: #FFFFFF;
+  font-size: 0.65rem;
+  font-weight: 700;
+  min-width: 18px;
+  height: 18px;
+  border-radius: 9999px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid #FFFFFF;
+}
+
+.amori-nav__cta {
+  display: block;
+}
+
+/* Hamburger button */
+.amori-nav__toggle {
+  display: none;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 8px;
+}
+
+.amori-nav__hamburger {
+  display: block;
+  width: 22px;
+  height: 2px;
+  background: var(--amori-text-primary, #2D1F23);
+  position: relative;
+  transition: all 0.3s ease;
+}
+
+.amori-nav__hamburger::before,
+.amori-nav__hamburger::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: inherit;
+  transition: all 0.3s ease;
+}
+
+.amori-nav__hamburger::before {
+  top: -6px;
+}
+
+.amori-nav__hamburger::after {
+  bottom: -6px;
+}
+
+.amori-nav__hamburger--open {
+  background: transparent;
+}
+
+.amori-nav__hamburger--open::before {
+  top: 0;
+  transform: rotate(45deg);
+  background: var(--amori-color-primary, #E85072);
+}
+
+.amori-nav__hamburger--open::after {
+  bottom: 0;
+  transform: rotate(-45deg);
+  background: var(--amori-color-primary, #E85072);
+}
+
+/* Mobile Drawer */
+.amori-nav__drawer {
+  display: none;
+  flex-direction: column;
+  padding: 16px 0 20px;
+  border-top: 1px solid var(--amori-border-subtle, #F3E6EA);
+  background: #FFFFFF;
+}
+
+.amori-nav__drawer-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.amori-nav__drawer-link {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--amori-text-primary, #2D1F23);
+  text-decoration: none;
+  padding: 10px 14px;
+  border-radius: 10px;
+  transition: all 150ms ease;
+}
+
+.amori-nav__drawer-link:hover {
+  background-color: var(--amori-color-primary-light, #FFF0F3);
+  color: var(--amori-color-primary, #E85072);
+}
+
+.amori-nav__drawer-section-title {
+  font-size: 0.75rem;
+  font-weight: 800;
+  color: var(--amori-color-primary, #E85072);
+  letter-spacing: 0.08em;
+  padding: 4px 14px 8px;
+}
+
+.amori-nav__drawer-submenu {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 8px;
+  background: #FFF8F9;
+  border: 1px solid var(--amori-border-accent, #FFCAD7);
+  border-radius: 12px;
+}
+
+.amori-nav__drawer-subitem {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #FFFFFF;
+  border: 1px solid var(--amori-border-subtle, #F3E6EA);
+  text-align: left;
+  font-family: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--amori-text-secondary, #635057);
+  padding: 10px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.amori-nav__drawer-subitem:hover,
+.amori-nav__drawer-subitem--active {
+  background-color: #FFF0F3;
+  border-color: var(--amori-color-primary, #E85072);
+  color: var(--amori-color-primary, #E85072);
+}
+
+.amori-nav__drawer-footer {
+  padding-top: 10px;
+}
+
+/* Responsive Media Queries */
+@media (max-width: 900px) {
+  .amori-nav__menu {
+    display: none;
+  }
+
+  .amori-nav__cta {
+    display: none;
+  }
+
+  .amori-nav__toggle {
+    display: block;
+  }
+
+  .amori-nav__drawer--open {
+    display: flex;
+  }
+}

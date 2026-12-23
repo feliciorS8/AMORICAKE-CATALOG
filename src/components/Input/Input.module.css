@@ -1,0 +1,140 @@
+/* ====================================================================
+   INPUT COMPONENT (BEM Methodology)
+   Block:    .amori-input
+   Elements: .amori-input__label, .amori-input__required,
+             .amori-input__wrapper, .amori-input__control,
+             .amori-input__icon-left, .amori-input__icon-right,
+             .amori-input__hint, .amori-input__error-msg
+   Modifiers: .amori-input--error, .amori-input--rounded,
+              .amori-input--disabled, .amori-input--sm,
+              .amori-input--md, .amori-input--lg
+   ==================================================================== */
+
+/* --- 1. BLOCK: .amori-input --- */
+.amori-input {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: 100%;
+  font-family: var(--amori-font-family-sans);
+  text-align: left;
+}
+
+/* --- 2. ELEMENTS --- */
+.amori-input__label {
+  font-size: var(--amori-font-size-sm, 0.875rem);
+  font-weight: var(--amori-font-weight-semibold, 600);
+  color: var(--amori-text-primary, #2D1F23);
+  line-height: 1.2;
+}
+
+.amori-input__required {
+  color: var(--amori-color-primary, #E85072);
+}
+
+.amori-input__wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  background-color: var(--amori-bg-surface, #FFFFFF);
+  border: 1.5px solid var(--amori-border-subtle, #F3E6EA);
+  border-radius: var(--amori-radius-md, 14px);
+  transition: all var(--amori-transition-fast, 150ms ease);
+}
+
+.amori-input__wrapper:focus-within {
+  border-color: var(--amori-color-primary, #E85072);
+  box-shadow: 0 0 0 4px var(--amori-color-primary-light, #FFF0F3);
+}
+
+.amori-input__control {
+  width: 100%;
+  border: none;
+  background: transparent;
+  color: var(--amori-text-primary, #2D1F23);
+  font-family: inherit;
+  font-size: var(--amori-font-size-sm, 0.875rem);
+  outline: none;
+  padding: 10px 16px;
+}
+
+.amori-input__control::placeholder {
+  color: var(--amori-text-light, #B4A4AA);
+}
+
+.amori-input__icon-left {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-left: 14px;
+  color: var(--amori-text-muted, #8E7B82);
+  font-size: 1.1rem;
+}
+
+.amori-input__icon-right {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-right: 14px;
+  color: var(--amori-text-muted, #8E7B82);
+  font-size: 1.1rem;
+}
+
+.amori-input__hint {
+  font-size: var(--amori-font-size-xs, 0.75rem);
+  color: var(--amori-text-muted, #8E7B82);
+  margin: 0;
+}
+
+.amori-input__error-msg {
+  font-size: var(--amori-font-size-xs, 0.75rem);
+  color: #DC2626;
+  font-weight: var(--amori-font-weight-medium, 500);
+  margin: 0;
+}
+
+/* --- 3. MODIFIERS --- */
+
+/* Error Modifier */
+.amori-input--error .amori-input__wrapper {
+  border-color: #DC2626;
+  background-color: #FFF9F9;
+}
+
+.amori-input--error .amori-input__wrapper:focus-within {
+  box-shadow: 0 0 0 4px #FEE2E2;
+}
+
+/* Rounded Pill Modifier (For Search & Newsletter bar like CakeLuv) */
+.amori-input--rounded .amori-input__wrapper {
+  border-radius: var(--amori-radius-full, 9999px);
+  padding-left: 6px;
+  padding-right: 6px;
+}
+
+/* Disabled Modifier */
+.amori-input--disabled {
+  opacity: 0.6;
+}
+
+.amori-input--disabled .amori-input__wrapper {
+  background-color: var(--amori-bg-subtle, #FAF4F6);
+  cursor: not-allowed;
+}
+
+.amori-input--disabled .amori-input__control {
+  cursor: not-allowed;
+}
+
+/* Size Modifiers */
+.amori-input--sm .amori-input__control {
+  padding: 6px 12px;
+  font-size: var(--amori-font-size-xs, 0.75rem);
+}
+
+.amori-input--lg .amori-input__control {
+  padding: 14px 20px;
+  font-size: var(--amori-font-size-base, 1rem);
+}
+

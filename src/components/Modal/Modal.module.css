@@ -1,0 +1,224 @@
+/* ====================================================================
+   PRODUCT DETAIL MODAL (BEM Methodology)
+   Block:    .amori-modal
+   Elements: .amori-modal__backdrop, .amori-modal__card, .amori-modal__close,
+             .amori-modal__media, .amori-modal__image, .amori-modal__body,
+             .amori-modal__badge, .amori-modal__title, .amori-modal__category,
+             .amori-modal__desc, .amori-modal__rating, .amori-modal__stars,
+             .amori-modal__rating-text, .amori-modal__price-box,
+             .amori-modal__price, .amori-modal__price-strike,
+             .amori-modal__actions
+   Modifiers: .amori-modal--open
+   ==================================================================== */
+
+.amori-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  box-sizing: border-box;
+}
+
+/* 1. Backdrop Overlay */
+.amori-modal__backdrop {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(18, 12, 14, 0.65);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  animation: amori-fade 220ms ease-out;
+}
+
+@keyframes amori-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* 2. Modal Card */
+.amori-modal__card {
+  position: relative;
+  z-index: 100000;
+  width: 100%;
+  max-width: 410px;
+  background-color: #FFFFFF;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.22), 0 8px 20px rgba(232, 80, 114, 0.12);
+  animation: amori-zoom 260ms cubic-bezier(0.16, 1, 0.3, 1);
+  display: flex;
+  flex-direction: column;
+}
+
+@keyframes amori-zoom {
+  from {
+    opacity: 0;
+    transform: scale(0.94) translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+/* 3. Floating Close Button */
+.amori-modal__close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 10;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: none;
+  background-color: rgba(28, 22, 24, 0.65);
+  color: #FFFFFF;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  backdrop-filter: blur(6px);
+  transition: all var(--amori-transition-fast, 150ms ease);
+}
+
+.amori-modal__close:hover {
+  background-color: rgba(232, 80, 114, 0.95);
+  transform: scale(1.08) rotate(90deg);
+}
+
+/* 4. Media Image */
+.amori-modal__media {
+  position: relative;
+  width: 100%;
+  height: 190px;
+  background: linear-gradient(180deg, #FFF0F3 0%, #FFFFFF 100%);
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.amori-modal__image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* 5. Body Section */
+.amori-modal__body {
+  padding: 18px 20px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.amori-modal__badge {
+  align-self: flex-start;
+}
+
+.amori-modal__title {
+  font-family: var(--amori-font-family-serif, Georgia, serif);
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--amori-text-primary, #2D1F23);
+  line-height: 1.25;
+  margin: 0;
+}
+
+.amori-modal__category {
+  font-size: 0.78rem;
+  color: var(--amori-text-muted, #8E7B82);
+  margin: 0;
+}
+
+.amori-modal__category strong {
+  color: var(--amori-color-primary, #E85072);
+}
+
+.amori-modal__desc {
+  font-size: 0.825rem;
+  line-height: 1.5;
+  color: var(--amori-text-secondary, #635057);
+  margin: 2px 0 4px;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* Rating Row */
+.amori-modal__rating {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  background-color: var(--amori-bg-main, #FFF8F9);
+  border: 1px solid var(--amori-border-subtle, #F3E6EA);
+  border-radius: 8px;
+  width: fit-content;
+}
+
+.amori-modal__stars {
+  color: var(--amori-color-gold, #F5A623);
+  font-size: 0.85rem;
+  letter-spacing: 1.5px;
+}
+
+.amori-modal__rating-text {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--amori-text-secondary, #635057);
+}
+
+/* Price Box */
+.amori-modal__price-box {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.amori-modal__price-strike {
+  font-size: 0.8rem;
+  color: var(--amori-text-light, #B4A4AA);
+  text-decoration: line-through;
+}
+
+.amori-modal__price {
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: var(--amori-text-primary, #2D1F23);
+  letter-spacing: -0.01em;
+}
+
+/* Action Button */
+.amori-modal__actions {
+  margin-top: 6px;
+  padding-top: 10px;
+  border-top: 1px dashed var(--amori-border-subtle, #F3E6EA);
+}
+
+/* Responsive adjustment */
+@media (max-width: 480px) {
+  .amori-modal {
+    padding: 10px;
+  }
+
+  .amori-modal__card {
+    max-height: 94vh;
+    border-radius: 20px;
+  }
+
+  .amori-modal__media {
+    height: 220px;
+  }
+
+  .amori-modal__body {
+    padding: 18px 20px 22px;
+  }
+
+  .amori-modal__title {
+    font-size: 1.35rem;
+  }
+}
+
